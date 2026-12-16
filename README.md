@@ -1,11 +1,19 @@
-# Thiệp Thôi Nôi bé Yến Nhi (Bé Gạo)
-Site tĩnh, host bằng GitHub Pages tại https://yennhi.digitalbirthday.thiepcuoidoloan.com
+# YenNhi-Birthday-Digital: Thiệp mời Thôi Nôi bé Yến Nhi (Bé Gạo)
 
-index.html  = code khung (KHÔNG sửa)
-config.js   = thông tin + tone màu (sửa file này)
-CNAME       = tên miền tùy chỉnh cho GitHub Pages (KHÔNG xóa, không xuống dòng)
-.nojekyll   = tắt Jekyll để GitHub phục vụ file đúng nguyên bản
-assets/     = ảnh PNG/WEBP trong suốt (tone hồng - trắng - vàng): back, seam, pocket, flap, flapb, peek, seal, gaubay, gau1, gauballoon, gifts, balloons, balloons2, plane, btn, cloud
-fonts/      = SVN_Bellwethers, SVN_Bango, UVF_Aphrodite_Pro, SVN_Brunette (.woff hoặc .ttf)
-zhunishengrikuaile.mp3 = nhạc nền (cùng cấp index.html)
-Lưu ý: tên file phân biệt hoa/thường trên GitHub Pages.
+## Cấu trúc
+- `index.html`: toàn bộ thiệp (ảnh, font, nhạc đã nhúng sẵn, chạy độc lập, KHÔNG cần thư mục assets/fonts)
+- `backend/Code.gs`: mã Google Apps Script (nhận RSVP, cấp cấu hình, xem danh sách khách)
+- `CNAME`: tên miền yennhi.digitalbirthday.thiepcuoidoloan.com
+- `.nojekyll`: bảo GitHub Pages phục vụ file nguyên trạng
+
+## Đưa lên GitHub Pages
+1. Tạo repo trên GitHub, upload toàn bộ nội dung thư mục này (nhớ cả `CNAME` và `.nojekyll`).
+2. Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.
+3. Settings → Pages → Custom domain: yennhi.digitalbirthday.thiepcuoidoloan.com → bật Enforce HTTPS.
+4. Ở nơi quản lý DNS của thiepcuoidoloan.com, tạo bản ghi CNAME: `yennhi.digitalbirthday` → `<tên-tài-khoản-github>.github.io`.
+
+## Back-end (Google Sheet + Apps Script)
+- Link `/exec` đã gắn sẵn trong `index.html` (biến `EXEC`).
+- Sửa nội dung/font thiệp: mở Google Sheet, sheet `Config` (cột Giá trị, Font), rồi tải lại thiệp.
+- Xem khách xác nhận: sheet `RSVP`, hoặc mở `link-exec?action=admin&key=ADMIN_KEY`.
+- Sau khi sửa `Code.gs`: Apps Script → Triển khai → Quản lý bản triển khai → Phiên bản mới.
